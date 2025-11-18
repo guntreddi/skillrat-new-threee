@@ -1,0 +1,116 @@
+<div id="holiday-calendars-view" class="p-8 hidden">
+  <div class="flex items-center justify-between mb-6">
+    <div>
+      <h1 class="text-2xl font-semibold text-neutral-900">Holiday Calendars</h1>
+      <p class="text-sm text-neutral-500 mt-1">
+        Define holiday calendars by city and project to control leave and attendance rules.
+      </p>
+    </div>
+    <button
+      type="button"
+      class="inline-flex items-center px-4 py-2 text-sm font-medium text-white bg-primary-600 hover:bg-primary-700 rounded-lg shadow-subtle focus:outline-none"
+      (click)="onAddCalendar()"
+    >
+      <i class="fa-solid fa-plus mr-2 text-xs"></i>
+      Add calendar
+    </button>
+  </div>
+
+  <div class="flex items-center justify-between mb-4">
+    <div class="relative w-64">
+      <span class="absolute inset-y-0 left-3 flex items-center text-neutral-400">
+        <i class="fa-solid fa-magnifying-glass text-xs"></i>
+      </span>
+      <input
+        type="text"
+        placeholder="Search by code, city or project"
+        class="w-full pl-8 pr-3 py-2 text-sm border border-neutral-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-primary-500"
+        [(ngModel)]="searchTerm"
+      />
+    </div>
+
+    <div class="flex items-center space-x-3">
+      <label class="text-xs font-medium text-neutral-500">City</label>
+      <select
+        class="px-3 py-2 text-sm border border-neutral-200 rounded-lg bg-white focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-primary-500"
+        [(ngModel)]="cityFilter"
+      >
+        <option value="All">All</option>
+        <option *ngFor="let city of cities" [ngValue]="city">{{ city }}</option>
+      </select>
+    </div>
+  </div>
+
+  <div class="bg-white rounded-2xl border border-neutral-100 shadow-subtle mb-6">
+    <table class="min-w-full divide-y divide-neutral-100 text-sm">
+      <thead class="bg-neutral-50">
+        <tr>
+          <th class="px-6 py-3 text-left text-[11px] font-semibold text-neutral-500 uppercase tracking-wide">
+            Calendar code
+          </th>
+          <th class="px-6 py-3 text-left text-[11px] font-semibold text-neutral-500 uppercase tracking-wide">
+            City
+          </th>
+          <th class="px-6 py-3 text-left text-[11px] font-semibold text-neutral-500 uppercase tracking-wide">
+            Project name
+          </th>
+          <th class="px-6 py-3 text-left text-[11px] font-semibold text-neutral-500 uppercase tracking-wide">
+            Number of holidays
+          </th>
+        </tr>
+      </thead>
+      <tbody class="divide-y divide-neutral-100">
+        <tr *ngFor="let cal of pagedCalendars" class="hover:bg-neutral-50">
+          <td class="px-6 py-3 text-xs font-medium text-neutral-500">
+            {{ cal.code }}
+          </td>
+          <td class="px-6 py-3 text-sm text-neutral-800">
+            {{ cal.city }}
+          </td>
+          <td class="px-6 py-3 text-sm text-neutral-800">
+            {{ cal.projectName }}
+          </td>
+          <td class="px-6 py-3 text-sm text-neutral-800">
+            {{ cal.numberOfHolidays }}
+          </td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div
+      class="flex items-center justify-between px-6 py-3 border-t border-neutral-100 text-xs text-neutral-600"
+    >
+      <div>
+        Page {{ currentPage }} of {{ totalPages }}
+      </div>
+      <div class="inline-flex items-center gap-1">
+        <button
+          type="button"
+          class="px-2.5 py-1 rounded-md border border-neutral-200 text-[11px] hover:bg-neutral-50 disabled:opacity-50 disabled:cursor-not-allowed"
+          (click)="goToPreviousPage()"
+          [disabled]="currentPage === 1"
+        >
+          Prev
+        </button>
+        <ng-container *ngFor="let page of pages">
+          <button
+            type="button"
+            class="px-2.5 py-1 rounded-md border text-[11px]"
+            [ngClass]="page === currentPage ? 'border-primary-500 bg-primary-50 text-primary-700' : 'border-neutral-200 text-neutral-700 hover:bg-neutral-50'"
+            (click)="goToPage(page)"
+          >
+            {{ page }}
+          </button>
+        </ng-container>
+        <button
+          type="button"
+          class="px-2.5 py-1 rounded-md border border-neutral-200 text-[11px] hover:bg-neutral-50 disabled:opacity-50 disabled:cursor-not-allowed"
+          (click)="goToNextPage()"
+          [disabled]="currentPage === totalPages"
+        >
+          Next
+        </button>
+      </div>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,208 @@
+<div id="projects-view" class="p-8 hidden">
+  <!-- List mode -->
+  <ng-container *ngIf="!selectedProject">
+    <div class="flex items-center justify-between mb-6">
+      <div>
+        <h1 class="text-2xl font-semibold text-neutral-900">Projects</h1>
+        <p class="text-sm text-neutral-500 mt-1">
+          Portfolio of active and planned projects.
+        </p>
+      </div>
+      <button
+        class="inline-flex items-center px-4 py-2 text-xs font-medium bg-primary text-white rounded-lg shadow-subtle hover:bg-primary-700"
+      >
+        <i class="fa-solid fa-plus mr-2"></i>
+        New project
+      </button>
+    </div>
+
+    <div class="bg-white rounded-2xl border border-neutral-100 shadow-subtle mb-6">
+    <div
+      class="flex flex-wrap items-center justify-between gap-4 px-6 py-4 border-b border-neutral-100"
+    >
+      <div class="flex items-center gap-3">
+        <div class="relative">
+          <i
+            class="fa-solid fa-magnifying-glass absolute left-3 top-1/2 -translate-y-1/2 text-neutral-400 text-xs"
+          ></i>
+          <input
+            id="projects-search"
+            type="text"
+            placeholder="Search projects"
+            class="pl-8 pr-3 py-1.5 text-xs border border-neutral-200 rounded-lg bg-neutral-50 focus:outline-none focus:ring-1 focus:ring-primary-300"
+            [(ngModel)]="searchTerm"
+          />
+        </div>
+        <button
+          class="inline-flex items-center justify-center w-8 h-8 rounded-lg border border-neutral-200 text-neutral-500 hover:bg-neutral-50"
+        >
+          <i class="fa-solid fa-sliders"></i>
+        </button>
+      </div>
+      <div class="flex flex-wrap items-center gap-4 text-xs">
+        <div>
+          <label class="block text-[11px] font-medium text-neutral-500 mb-1">
+            Project type
+          </label>
+          <select
+            id="projects-filter-type"
+            class="block w-44 text-xs border border-neutral-200 rounded-lg bg-neutral-50 px-3 py-1.5 focus:outline-none focus:ring-1 focus:ring-primary-300"
+            [(ngModel)]="typeFilter"
+          >
+            <option *ngFor="let t of projectTypes" [ngValue]="t">
+              {{ t }}
+            </option>
+          </select>
+        </div>
+      </div>
+    </div>
+
+    <table class="min-w-full divide-y divide-neutral-100 text-sm">
+      <thead class="bg-neutral-50">
+        <tr>
+          <th
+            class="px-6 py-3 text-left text-[11px] font-semibold text-neutral-500 uppercase tracking-wide"
+          >
+            Code
+          </th>
+          <th
+            class="px-6 py-3 text-left text-[11px] font-semibold text-neutral-500 uppercase tracking-wide"
+          >
+            Name
+          </th>
+          <th
+            class="px-6 py-3 text-left text-[11px] font-semibold text-neutral-500 uppercase tracking-wide"
+          >
+            Start date
+          </th>
+          <th
+            class="px-6 py-3 text-left text-[11px] font-semibold text-neutral-500 uppercase tracking-wide"
+          >
+            End date
+          </th>
+          <th
+            class="px-6 py-3 text-left text-[11px] font-semibold text-neutral-500 uppercase tracking-wide"
+          >
+            Project type
+          </th>
+        </tr>
+      </thead>
+      <tbody class="divide-y divide-neutral-100">
+        <tr
+          *ngFor="let project of pagedProjects"
+          class="hover:bg-neutral-50 cursor-pointer"
+          (click)="viewDetails(project.code)"
+        >
+          <td class="px-6 py-3 text-xs font-medium text-neutral-500">
+            {{ project.code }}
+          </td>
+          <td class="px-6 py-3">
+            <p class="text-sm font-medium text-neutral-900">
+              {{ project.name }}
+            </p>
+            <p class="text-xs text-neutral-500">
+              {{ project.description }}
+            </p>
+          </td>
+          <td class="px-6 py-3">
+            <span class="text-sm text-neutral-800">
+              {{ project.startDate }}
+            </span>
+          </td>
+          <td class="px-6 py-3">
+            <span class="text-sm text-neutral-800">
+              {{ project.endDate }}
+            </span>
+          </td>
+          <td class="px-6 py-3">
+            <span
+              class="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-medium"
+              [ngClass]="
+                project.type === 'Implementation'
+                  ? 'bg-primary-50 text-primary-700'
+                  : project.type === 'Maintenance'
+                  ? 'bg-amber-50 text-amber-700'
+                  : 'bg-neutral-100 text-neutral-700'
+              "
+            >
+              {{ project.type }}
+            </span>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div
+      class="flex items-center justify-between px-6 py-3 border-t border-neutral-100 text-xs text-neutral-600"
+    >
+      <div>
+        Page {{ currentPage }} of {{ totalPages }}
+      </div>
+      <div class="inline-flex items-center gap-1">
+        <button
+          type="button"
+          class="px-2.5 py-1 rounded-md border border-neutral-200 text-[11px] hover:bg-neutral-50 disabled:opacity-50 disabled:cursor-not-allowed"
+          (click)="goToPreviousPage()"
+          [disabled]="currentPage === 1"
+        >
+          Prev
+        </button>
+        <ng-container *ngFor="let page of pages">
+          <button
+            type="button"
+            class="px-2.5 py-1 rounded-md border text-[11px]"
+            [ngClass]="page === currentPage ? 'border-primary-500 bg-primary-50 text-primary-700' : 'border-neutral-200 text-neutral-700 hover:bg-neutral-50'"
+            (click)="goToPage(page)"
+          >
+            {{ page }}
+          </button>
+        </ng-container>
+        <button
+          type="button"
+          class="px-2.5 py-1 rounded-md border border-neutral-200 text-[11px] hover:bg-neutral-50 disabled:opacity-50 disabled:cursor-not-allowed"
+          (click)="goToNextPage()"
+          [disabled]="currentPage === totalPages"
+        >
+          Next
+        </button>
+      </div>
+    </div>
+  </div>
+  </ng-container>
+
+  <!-- Details mode -->
+  <ng-container *ngIf="selectedProject">
+    <div class="flex items-center justify-between mb-6">
+      <div class="flex items-center gap-3">
+        <button
+          type="button"
+          class="inline-flex items-center justify-center w-8 h-8 rounded-full border border-neutral-200 text-neutral-600 hover:bg-neutral-50"
+          (click)="selectedProject = null"
+        >
+          <i class="fa-solid fa-arrow-left text-xs"></i>
+        </button>
+        <div>
+          <div class="flex items-center text-xs text-neutral-500">
+            <span
+              class="hover:underline cursor-pointer"
+              (click)="selectedProject = null"
+              >Projects</span
+            >
+            <span class="mx-1">/</span>
+            <span class="text-neutral-700">{{ selectedProject.code }}</span>
+          </div>
+          <h1 class="text-2xl font-semibold text-neutral-900 mt-1">
+            {{ selectedProject.name }}
+          </h1>
+        </div>
+      </div>
+    </div>
+
+    <app-project-details
+      [project]="selectedProject!"
+      [wbsList]="wbsList"
+      (deleteProject)="onDeleteProject()"
+      (deleteWbs)="onDeleteWbs($event)"
+    ></app-project-details>
+  </ng-container>
+</div>

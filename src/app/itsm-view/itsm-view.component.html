@@ -1,0 +1,505 @@
+<div id="itsm-view" class="p-8 space-y-6">
+  <!-- Dashboard content -->
+  <div id="itsm-dashboard-content" class="space-y-6">
+    <!-- Header -->
+    <div class="flex items-center justify-between">
+    <div>
+      <p class="text-xs font-medium text-primary uppercase tracking-wide">
+        ITSM Dashboard
+      </p>
+      <h1 class="text-2xl font-semibold text-neutral-900 mt-1">
+        Manage and track service incidents
+      </h1>
+      <p class="text-xs text-neutral-500 mt-1">
+        High level snapshot of total incidents, SLAs, and team performance.
+      </p>
+    </div>
+    <div class="flex items-center space-x-3">
+      <button
+        class="inline-flex items-center px-4 py-2 text-xs font-medium bg-primary text-white rounded-lg shadow-subtle hover:bg-primary-700"
+        onclick="showNewIncidentForm(event)"
+      >
+        <i class="fa-solid fa-plus mr-2"></i>
+        New incident
+      </button>
+    </div>
+  </div>
+
+    <!-- KPI cards -->
+    <div class="grid grid-cols-5 gap-4">
+    <div class="bg-white rounded-2xl border border-neutral-100 shadow-subtle p-4">
+      <p class="text-[11px] font-medium text-neutral-500 uppercase tracking-wide mb-1">
+        Total incidents
+      </p>
+      <p class="text-2xl font-semibold text-neutral-900">142</p>
+      <p class="text-[11px] text-emerald-600 mt-1">+8 today</p>
+    </div>
+    <div class="bg-white rounded-2xl border border-neutral-100 shadow-subtle p-4">
+      <p class="text-[11px] font-medium text-neutral-500 uppercase tracking-wide mb-1">
+        Open
+      </p>
+      <p class="text-2xl font-semibold text-neutral-900">28</p>
+      <p class="text-[11px] text-amber-600 mt-1">Needs attention</p>
+    </div>
+    <div class="bg-white rounded-2xl border border-neutral-100 shadow-subtle p-4">
+      <p class="text-[11px] font-medium text-neutral-500 uppercase tracking-wide mb-1">
+        In progress
+      </p>
+      <p class="text-2xl font-semibold text-neutral-900">45</p>
+      <p class="text-[11px] text-neutral-500 mt-1">Being resolved</p>
+    </div>
+    <div class="bg-white rounded-2xl border border-neutral-100 shadow-subtle p-4">
+      <p class="text-[11px] font-medium text-neutral-500 uppercase tracking-wide mb-1">
+        Resolved
+      </p>
+      <p class="text-2xl font-semibold text-neutral-900">69</p>
+      <p class="text-[11px] text-emerald-600 mt-1">48.6% resolved</p>
+    </div>
+    <div class="bg-white rounded-2xl border border-neutral-100 shadow-subtle p-4">
+      <p class="text-[11px] font-medium text-neutral-500 uppercase tracking-wide mb-1">
+        Avg. response time
+      </p>
+      <p class="text-2xl font-semibold text-neutral-900">2.4h</p>
+      <p class="text-[11px] text-emerald-600 mt-1">-15% vs last week</p>
+    </div>
+    </div>
+
+    <!-- Filters + main content -->
+    <div class="grid grid-cols-12 gap-6">
+    <!-- Left: filters + table -->
+    <div class="col-span-8 space-y-3">
+      <!-- Filter pills -->
+      <div class="bg-white rounded-2xl border border-neutral-100 shadow-subtle px-4 py-3 flex items-center justify-between">
+        <div class="flex items-center gap-2 text-xs">
+          <button
+            class="inline-flex items-center px-3 py-1.5 rounded-full bg-neutral-900 text-white font-medium"
+          >
+            All
+          </button>
+          <button
+            class="inline-flex items-center px-3 py-1.5 rounded-full bg-neutral-50 text-neutral-700 font-medium hover:bg-neutral-100"
+          >
+            Critical
+          </button>
+          <button
+            class="inline-flex items-center px-3 py-1.5 rounded-full bg-neutral-50 text-neutral-700 font-medium hover:bg-neutral-100"
+          >
+            High
+          </button>
+          <button
+            class="inline-flex items-center px-3 py-1.5 rounded-full bg-neutral-50 text-neutral-700 font-medium hover:bg-neutral-100"
+          >
+            Medium
+          </button>
+          <button
+            class="inline-flex items-center px-3 py-1.5 rounded-full bg-neutral-50 text-neutral-700 font-medium hover:bg-neutral-100"
+          >
+            Low
+          </button>
+        </div>
+        <div class="flex items-center gap-3 text-xs">
+          <div class="relative">
+            <i
+              class="fa-solid fa-magnifying-glass absolute left-3 top-1/2 -translate-y-1/2 text-neutral-400 text-[11px]"
+            ></i>
+            <input
+              type="text"
+              placeholder="Filter incidents..."
+              class="pl-8 pr-3 py-1.5 text-xs border border-neutral-200 rounded-lg bg-neutral-50 focus:outline-none focus:ring-1 focus:ring-primary-300"
+            />
+          </div>
+          <button
+            class="inline-flex items-center px-3 py-1.5 text-xs font-medium bg-primary text-white rounded-lg shadow-subtle hover:bg-primary-700"
+            onclick="showNewIncidentForm(event)"
+          >
+            <i class="fa-solid fa-plus mr-1"></i>
+            New incident
+          </button>
+        </div>
+      </div>
+
+      <!-- Incidents table -->
+      <div class="bg-white rounded-2xl border border-neutral-100 shadow-subtle">
+        <table class="min-w-full divide-y divide-neutral-100 text-sm">
+          <thead class="bg-neutral-50">
+            <tr>
+              <th
+                class="px-6 py-3 text-left text-[11px] font-semibold text-neutral-500 uppercase tracking-wide"
+              >
+                ID
+              </th>
+              <th
+                class="px-6 py-3 text-left text-[11px] font-semibold text-neutral-500 uppercase tracking-wide"
+              >
+                Title
+              </th>
+              <th
+                class="px-6 py-3 text-left text-[11px] font-semibold text-neutral-500 uppercase tracking-wide"
+              >
+                Priority
+              </th>
+              <th
+                class="px-6 py-3 text-left text-[11px] font-semibold text-neutral-500 uppercase tracking-wide"
+              >
+                Assignee
+              </th>
+              <th
+                class="px-6 py-3 text-left text-[11px] font-semibold text-neutral-500 uppercase tracking-wide"
+              >
+                Status
+              </th>
+              <th
+                class="px-6 py-3 text-left text-[11px] font-semibold text-neutral-500 uppercase tracking-wide"
+              >
+                Updated
+              </th>
+              <th class="px-6 py-3"></th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-neutral-100">
+            <tr class="hover:bg-neutral-50">
+              <td class="px-6 py-3 text-xs font-medium text-neutral-500">
+                INC-1247
+              </td>
+              <td class="px-6 py-3">
+                <p class="text-sm font-medium text-neutral-900">
+                  Database connection timeout
+                </p>
+                <p class="text-xs text-neutral-500">
+                  Errors reported from EU region checkout flow
+                </p>
+              </td>
+              <td class="px-6 py-3">
+                <span
+                  class="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-medium bg-red-50 text-red-600"
+                >
+                  Critical
+                </span>
+              </td>
+              <td class="px-6 py-3">
+                <div class="flex items-center">
+                  <span
+                    class="inline-flex items-center justify-center w-6 h-6 rounded-full bg-primary-50 text-[11px] font-medium text-primary-700 mr-2"
+                  >
+                    MJ
+                  </span>
+                  <span class="text-sm text-neutral-800">Mark Johnson</span>
+                </div>
+              </td>
+              <td class="px-6 py-3">
+                <span
+                  class="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-medium bg-amber-50 text-amber-700"
+                >
+                  In progress
+                </span>
+              </td>
+              <td class="px-6 py-3 text-xs text-neutral-500">5 min ago</td>
+              <td class="px-6 py-3 text-right">
+                <button
+                  class="inline-flex items-center justify-center w-7 h-7 rounded-lg hover:bg-neutral-100 text-neutral-500"
+                >
+                  <i class="fa-solid fa-ellipsis"></i>
+                </button>
+              </td>
+            </tr>
+
+            <tr class="hover:bg-neutral-50">
+              <td class="px-6 py-3 text-xs font-medium text-neutral-500">
+                INC-1246
+              </td>
+              <td class="px-6 py-3">
+                <p class="text-sm font-medium text-neutral-900">
+                  Login page not loading
+                </p>
+                <p class="text-xs text-neutral-500">
+                  5xx response for ~30% of traffic
+                </p>
+              </td>
+              <td class="px-6 py-3">
+                <span
+                  class="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-medium bg-amber-50 text-amber-700"
+                >
+                  High
+                </span>
+              </td>
+              <td class="px-6 py-3">
+                <div class="flex items-center">
+                  <span
+                    class="inline-flex items-center justify-center w-6 h-6 rounded-full bg-sky-50 text-[11px] font-medium text-sky-700 mr-2"
+                  >
+                    SL
+                  </span>
+                  <span class="text-sm text-neutral-800">Sarah Lee</span>
+                </div>
+              </td>
+              <td class="px-6 py-3">
+                <span
+                  class="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-medium bg-neutral-100 text-neutral-700"
+                >
+                  Open
+                </span>
+              </td>
+              <td class="px-6 py-3 text-xs text-neutral-500">18 min ago</td>
+              <td class="px-6 py-3 text-right">
+                <button
+                  class="inline-flex items-center justify-center w-7 h-7 rounded-lg hover:bg-neutral-100 text-neutral-500"
+                >
+                  <i class="fa-solid fa-ellipsis"></i>
+                </button>
+              </td>
+            </tr>
+
+            <tr class="hover:bg-neutral-50">
+              <td class="px-6 py-3 text-xs font-medium text-neutral-500">
+                INC-1245
+              </td>
+              <td class="px-6 py-3">
+                <p class="text-sm font-medium text-neutral-900">
+                  Email notifications delayed
+                </p>
+                <p class="text-xs text-neutral-500">
+                  Delay observed in password reset emails
+                </p>
+              </td>
+              <td class="px-6 py-3">
+                <span
+                  class="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-medium bg-yellow-50 text-yellow-700"
+                >
+                  Medium
+                </span>
+              </td>
+              <td class="px-6 py-3">
+                <div class="flex items-center">
+                  <span
+                    class="inline-flex items-center justify-center w-6 h-6 rounded-full bg-emerald-50 text-[11px] font-medium text-emerald-700 mr-2"
+                  >
+                    DC
+                  </span>
+                  <span class="text-sm text-neutral-800">David Chen</span>
+                </div>
+              </td>
+              <td class="px-6 py-3">
+                <span
+                  class="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-medium bg-emerald-50 text-emerald-700"
+                >
+                  Resolved
+                </span>
+              </td>
+              <td class="px-6 py-3 text-xs text-neutral-500">2 hours ago</td>
+              <td class="px-6 py-3 text-right">
+                <button
+                  class="inline-flex items-center justify-center w-7 h-7 rounded-lg hover:bg-neutral-100 text-neutral-500"
+                >
+                  <i class="fa-solid fa-ellipsis"></i>
+                </button>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- Right: Team performance + updates -->
+    <div class="col-span-4 space-y-4">
+      <!-- Team performance -->
+      <div class="bg-white rounded-2xl border border-neutral-100 shadow-subtle p-4">
+        <div class="flex items-center justify-between mb-3">
+          <p class="text-sm font-semibold text-neutral-800">Team performance</p>
+        </div>
+        <div class="space-y-3 text-xs">
+          <div>
+            <div class="flex items-center justify-between mb-1">
+              <span class="text-neutral-700">Mark Johnson</span>
+              <span class="text-emerald-600 font-medium">92%</span>
+            </div>
+            <div class="h-1.5 bg-neutral-100 rounded-full overflow-hidden">
+              <div class="h-full w-[92%] bg-emerald-500"></div>
+            </div>
+          </div>
+          <div>
+            <div class="flex items-center justify-between mb-1">
+              <span class="text-neutral-700">Sarah Lee</span>
+              <span class="text-emerald-600 font-medium">88%</span>
+            </div>
+            <div class="h-1.5 bg-neutral-100 rounded-full overflow-hidden">
+              <div class="h-full w-[88%] bg-emerald-500"></div>
+            </div>
+          </div>
+          <div>
+            <div class="flex items-center justify-between mb-1">
+              <span class="text-neutral-700">David Chen</span>
+              <span class="text-emerald-600 font-medium">85%</span>
+            </div>
+            <div class="h-1.5 bg-neutral-100 rounded-full overflow-hidden">
+              <div class="h-full w-[85%] bg-emerald-500"></div>
+            </div>
+          </div>
+          <div>
+            <div class="flex items-center justify-between mb-1">
+              <span class="text-neutral-700">Lisa Wang</span>
+              <span class="text-emerald-600 font-medium">82%</span>
+            </div>
+            <div class="h-1.5 bg-neutral-100 rounded-full overflow-hidden">
+              <div class="h-full w-[82%] bg-emerald-500"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Recent updates -->
+      <div class="bg-white rounded-2xl border border-neutral-100 shadow-subtle p-4">
+        <p class="text-sm font-semibold text-neutral-800 mb-3">Recent updates</p>
+        <ul class="space-y-2 text-xs">
+          <li class="flex items-start gap-2">
+            <span class="mt-1 h-1.5 w-1.5 rounded-full bg-emerald-500"></span>
+            <div>
+              <p class="text-neutral-800">INC-1244 was resolved</p>
+              <p class="text-neutral-500">2 hours ago</p>
+            </div>
+          </li>
+          <li class="flex items-start gap-2">
+            <span class="mt-1 h-1.5 w-1.5 rounded-full bg-amber-400"></span>
+            <div>
+              <p class="text-neutral-800">
+                New critical incident <span class="font-semibold">INC-1247</span>
+              </p>
+              <p class="text-neutral-500">5 min ago</p>
+            </div>
+          </li>
+          <li class="flex items-start gap-2">
+            <span class="mt-1 h-1.5 w-1.5 rounded-full bg-sky-400"></span>
+            <div>
+              <p class="text-neutral-800">
+                INC-1245 assigned to David Chen
+              </p>
+              <p class="text-neutral-500">1 hour ago</p>
+            </div>
+          </li>
+          <li class="flex items-start gap-2">
+            <span class="mt-1 h-1.5 w-1.5 rounded-full bg-emerald-500"></span>
+            <div>
+              <p class="text-neutral-800">INC-1240 was resolved</p>
+              <p class="text-neutral-500">6 hours ago</p>
+            </div>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- New Incident form (hidden by default) -->
+  <div id="itsm-new-incident" class="hidden">
+    <div class="flex items-center justify-between mb-4">
+      <div>
+        <p class="text-xs font-medium text-primary uppercase tracking-wide">
+          New incident
+        </p>
+        <h2 class="text-xl font-semibold text-neutral-900 mt-1">
+          Create a new incident
+        </h2>
+        <p class="text-xs text-neutral-500 mt-1">
+          Provide details so your team can triage and resolve the issue.
+        </p>
+      </div>
+      <div class="flex items-center gap-2 text-xs">
+        <button
+          class="px-3 py-1.5 rounded-lg border border-neutral-200 text-neutral-600 hover:bg-neutral-50"
+          onclick="showIncidentDashboard(event)"
+        >
+          Cancel
+        </button>
+        <button
+          class="px-4 py-2 rounded-lg bg-primary text-white font-medium shadow-subtle hover:bg-primary-700"
+          onclick="submitNewIncident(event)"
+        >
+          Submit incident
+        </button>
+      </div>
+    </div>
+
+    <div class="bg-white rounded-2xl border border-neutral-100 shadow-subtle p-6 space-y-4 max-w-3xl">
+      <div class="grid grid-cols-1 gap-4">
+        <div>
+          <label class="block text-xs font-medium text-neutral-700 mb-1">
+            Title
+          </label>
+          <input
+            id="itsm-title"
+            type="text"
+            class="w-full border border-neutral-200 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-1 focus:ring-primary-300"
+            placeholder="Short summary of the incident"
+          />
+        </div>
+        <div>
+          <label class="block text-xs font-medium text-neutral-700 mb-1">
+            Description
+          </label>
+          <textarea
+            id="itsm-description"
+            rows="4"
+            class="w-full border border-neutral-200 rounded-lg px-3 py-2 text-sm resize-none focus:outline-none focus:ring-1 focus:ring-primary-300"
+            placeholder="Describe what happened, impact, and any steps taken so far"
+          ></textarea>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+        <div>
+          <label class="block text-xs font-medium text-neutral-700 mb-1">
+            Urgency
+          </label>
+          <select
+            id="itsm-urgency"
+            class="w-full border border-neutral-200 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-1 focus:ring-primary-300"
+          >
+            <option>Low</option>
+            <option>Medium</option>
+            <option>High</option>
+          </select>
+        </div>
+        <div>
+          <label class="block text-xs font-medium text-neutral-700 mb-1">
+            Impact
+          </label>
+          <select
+            id="itsm-impact"
+            class="w-full border border-neutral-200 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-1 focus:ring-primary-300"
+          >
+            <option>Low</option>
+            <option>Medium</option>
+            <option>High</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+        <div>
+          <label class="block text-xs font-medium text-neutral-700 mb-1">
+            Category
+          </label>
+          <select
+            id="itsm-category"
+            class="w-full border border-neutral-200 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-1 focus:ring-primary-300"
+            onchange="updateItsmSubcategory()"
+          >
+            <option value="Cloud">Cloud</option>
+            <option value="Software">Software</option>
+          </select>
+        </div>
+        <div>
+          <label class="block text-xs font-medium text-neutral-700 mb-1">
+            Subcategory
+          </label>
+          <select
+            id="itsm-subcategory"
+            class="w-full border border-neutral-200 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-1 focus:ring-primary-300"
+          >
+            <option>AWS</option>
+            <option>GCP</option>
+            <option>AZURE</option>
+          </select>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

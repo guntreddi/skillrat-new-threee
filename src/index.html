@@ -1,0 +1,732 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Dashboard</title>
+    <base href="/" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="icon" type="image/x-icon" href="favicon.ico" />
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <script>
+      window.FontAwesomeConfig = {
+        autoReplaceSvg: 'nest',
+      };
+    </script>
+    <script
+      src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/js/all.min.js"
+      crossorigin="anonymous"
+      referrerpolicy="no-referrer"
+    ></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            fontFamily: {
+              sans: ['Inter', 'sans-serif'],
+            },
+            colors: {
+              primary: {
+                DEFAULT: '#4338ca',
+                50: '#eef2ff',
+                100: '#e0e7ff',
+                200: '#c7d2fe',
+                300: '#a5b4fc',
+                400: '#818cf8',
+                500: '#6366f1',
+                600: '#4f46e5',
+                700: '#4338ca',
+                800: '#3730a3',
+                900: '#312e81',
+              },
+              accent: {
+                DEFAULT: '#10b981',
+                hover: '#059669',
+              },
+              neutral: {
+                50: '#f8fafc',
+                100: '#f1f5f9',
+                200: '#e2e8f0',
+                300: '#cbd5e1',
+                400: '#94a3b8',
+                500: '#64748b',
+                600: '#475569',
+                700: '#334155',
+                800: '#1e293b',
+                900: '#0f172a',
+              },
+            },
+            spacing: {
+              px: '1px',
+              0: '0',
+              1: '0.25rem',
+              2: '0.5rem',
+              3: '0.75rem',
+              4: '1rem',
+              5: '1.25rem',
+              6: '1.5rem',
+              8: '2rem',
+              10: '2.5rem',
+              12: '3rem',
+            },
+            boxShadow: {
+              subtle:
+                '0 4px 6px -1px rgb(0 0 0 / 0.05), 0 2px 4px -2px rgb(0 0 0 / 0.05)',
+            },
+          },
+        },
+      };
+    </script>
+    <style>
+      ::-webkit-scrollbar {
+        display: none;
+      }
+
+      body[data-theme='dark'] {
+        background-color: #020617;
+        color: #e5e7eb;
+      }
+
+      body[data-theme='dark'] #header {
+        background-color: #020617;
+        border-color: #1f2937;
+      }
+
+      /* Global dark theme overrides for common Tailwind utility colors */
+      body[data-theme='dark'] .bg-white {
+        background-color: #020617;
+      }
+
+      body[data-theme='dark'] .bg-neutral-50,
+      body[data-theme='dark'] .bg-neutral-100 {
+        background-color: #020617;
+      }
+
+      body[data-theme='dark'] .text-neutral-900,
+      body[data-theme='dark'] .text-neutral-800,
+      body[data-theme='dark'] .text-neutral-700 {
+        color: #f9fafb;
+      }
+
+      body[data-theme='dark'] .text-neutral-600,
+      body[data-theme='dark'] .text-neutral-500 {
+        color: #e5e7eb;
+      }
+
+      body[data-theme='dark'] .border-neutral-100,
+      body[data-theme='dark'] .border-neutral-200 {
+        border-color: #1f2937;
+      }
+
+      /* Dark mode hover states for rows/cards that use hover:bg-neutral-50/100 */
+      body[data-theme='dark'] .hover\:bg-neutral-50:hover,
+      body[data-theme='dark'] .hover\:bg-neutral-100:hover {
+        background-color: #111827;
+      }
+
+      /* Dashboard dark theme refinements */
+      body[data-theme='dark'] #dashboard-view {
+        background-color: transparent;
+      }
+
+      body[data-theme='dark'] #dashboard-view .text-neutral-900 {
+        color: #f9fafb;
+      }
+
+      body[data-theme='dark'] #dashboard-view .text-neutral-800 {
+        color: #e5e7eb;
+      }
+
+      body[data-theme='dark'] #dashboard-view .text-neutral-700 {
+        color: #e5e7eb;
+      }
+
+      body[data-theme='dark'] #dashboard-view .text-neutral-600 {
+        color: #cbd5f5;
+      }
+
+      body[data-theme='dark'] #dashboard-view .text-neutral-500 {
+        color: #9ca3af;
+      }
+
+      body[data-theme='dark'] #dashboard-view .bg-neutral-50 {
+        background-color: #020617;
+      }
+
+      body[data-theme='dark'] #dashboard-view .bg-neutral-100 {
+        background-color: #020617;
+      }
+
+      /* Header search input in dark mode */
+      body[data-theme='dark'] #header input[type='text'] {
+        background-color: #020617;
+        border-color: #1f2937;
+        color: #e5e7eb;
+      }
+
+      body[data-theme='dark'] #header input[type='text']::placeholder {
+        color: #6b7280;
+      }
+    </style>
+  </head>
+  <body class="bg-neutral-50 font-sans antialiased text-neutral-800" data-theme="light">
+    <app-root></app-root>
+
+    <script>
+      function applyTheme(theme) {
+        if (theme !== 'light' && theme !== 'dark') theme = 'light';
+        document.body.setAttribute('data-theme', theme);
+      }
+
+      function toggleTheme() {
+        const current = document.body.getAttribute('data-theme') || 'light';
+        const next = current === 'dark' ? 'light' : 'dark';
+        applyTheme(next);
+        try {
+          localStorage.setItem('skillrat-theme', next);
+        } catch {}
+      }
+
+      function showITSM() {
+        document.getElementById('skillmind-root')?.classList.add('hidden');
+        document.getElementById('dashboard-layout')?.classList.remove('hidden');
+        document.getElementById('sidebar')?.classList.remove('hidden');
+        document.getElementById('sidebar-menu')?.classList.add('hidden');
+        document
+          .getElementById('sidebar-incidents-menu')
+          ?.classList.remove('hidden');
+        document.getElementById('header')?.classList.remove('hidden');
+        document.getElementById('dashboard-view')?.classList.add('hidden');
+        document.getElementById('employees-view')?.classList.add('hidden');
+        document.getElementById('projects-view')?.classList.add('hidden');
+        document.getElementById('wbs-view')?.classList.add('hidden');
+        document.getElementById('departments-view')?.classList.add('hidden');
+        document.getElementById('users-view')?.classList.add('hidden');
+        document.getElementById('holiday-calendars-view')?.classList.add('hidden');
+        document.getElementById('skillmind-view')?.classList.add('hidden');
+        document.getElementById('itsm-view')?.classList.remove('hidden');
+        // Ensure ITSM dashboard is visible and form is hidden when entering ITSM
+        document
+          .getElementById('itsm-dashboard-content')
+          ?.classList.remove('hidden');
+        document
+          .getElementById('itsm-new-incident')
+          ?.classList.add('hidden');
+        setActiveNav('nav-incidents');
+        document
+          .getElementById('incidents-submenu')
+          ?.classList.remove('hidden');
+        const chevron = document.getElementById('incidents-chevron');
+        if (chevron) {
+          chevron.style.transform = 'rotate(180deg)';
+        }
+      }
+
+      function toggleProjectsDropdown() {
+        const dropdown = document.getElementById('projects-dropdown');
+        if (!dropdown) return;
+        dropdown.classList.toggle('hidden');
+      }
+
+      function showDashboard(e) {
+        e?.preventDefault?.();
+        document.getElementById('skillmind-root')?.classList.add('hidden');
+        document.getElementById('dashboard-layout')?.classList.remove('hidden');
+        document.getElementById('sidebar')?.classList.remove('hidden');
+        document.getElementById('sidebar-menu')?.classList.remove('hidden');
+        document
+          .getElementById('sidebar-incidents-menu')
+          ?.classList.add('hidden');
+        document.getElementById('header')?.classList.remove('hidden');
+        document.getElementById('itsm-view')?.classList.add('hidden');
+        document.getElementById('employees-view')?.classList.add('hidden');
+        document.getElementById('projects-view')?.classList.add('hidden');
+        document.getElementById('wbs-view')?.classList.add('hidden');
+        document.getElementById('departments-view')?.classList.add('hidden');
+        document.getElementById('users-view')?.classList.add('hidden');
+        document.getElementById('holiday-calendars-view')?.classList.add('hidden');
+        document.getElementById('skillmind-view')?.classList.add('hidden');
+        document.getElementById('dashboard-view')?.classList.remove('hidden');
+        setActiveNav('nav-dashboard');
+      }
+
+      function showEmployees(e) {
+        e?.preventDefault?.();
+        document.getElementById('skillmind-root')?.classList.add('hidden');
+        document.getElementById('dashboard-layout')?.classList.remove('hidden');
+        document.getElementById('sidebar')?.classList.remove('hidden');
+        document.getElementById('sidebar-menu')?.classList.remove('hidden');
+        document
+          .getElementById('sidebar-incidents-menu')
+          ?.classList.add('hidden');
+        document.getElementById('header')?.classList.remove('hidden');
+        document.getElementById('dashboard-view')?.classList.add('hidden');
+        document.getElementById('itsm-view')?.classList.add('hidden');
+        document.getElementById('projects-view')?.classList.add('hidden');
+        document.getElementById('wbs-view')?.classList.add('hidden');
+        document.getElementById('departments-view')?.classList.add('hidden');
+        document.getElementById('users-view')?.classList.add('hidden');
+        document.getElementById('holiday-calendars-view')?.classList.add('hidden');
+        document.getElementById('skillmind-view')?.classList.add('hidden');
+        document.getElementById('employees-view')?.classList.remove('hidden');
+        filterEmployees();
+        setActiveNav('nav-employees');
+      }
+
+      function showProjects(e) {
+        e?.preventDefault?.();
+        document.getElementById('skillmind-root')?.classList.add('hidden');
+        document.getElementById('dashboard-layout')?.classList.remove('hidden');
+        document.getElementById('sidebar')?.classList.remove('hidden');
+        document.getElementById('sidebar-menu')?.classList.remove('hidden');
+        document
+          .getElementById('sidebar-incidents-menu')
+          ?.classList.add('hidden');
+        document.getElementById('header')?.classList.remove('hidden');
+        document.getElementById('dashboard-view')?.classList.add('hidden');
+        document.getElementById('itsm-view')?.classList.add('hidden');
+        document.getElementById('employees-view')?.classList.add('hidden');
+        document.getElementById('wbs-view')?.classList.add('hidden');
+        document.getElementById('departments-view')?.classList.add('hidden');
+        document.getElementById('users-view')?.classList.add('hidden');
+        document.getElementById('holiday-calendars-view')?.classList.add('hidden');
+        document.getElementById('skillmind-view')?.classList.add('hidden');
+        document.getElementById('projects-view')?.classList.remove('hidden');
+        filterProjects();
+        setActiveNav('nav-projects');
+      }
+
+      function showWbsElements(e) {
+        e?.preventDefault?.();
+        document.getElementById('skillmind-root')?.classList.add('hidden');
+        document.getElementById('dashboard-layout')?.classList.remove('hidden');
+        document.getElementById('sidebar')?.classList.remove('hidden');
+        document.getElementById('sidebar-menu')?.classList.remove('hidden');
+        document
+          .getElementById('sidebar-incidents-menu')
+          ?.classList.add('hidden');
+        document.getElementById('header')?.classList.remove('hidden');
+        document.getElementById('dashboard-view')?.classList.add('hidden');
+        document.getElementById('itsm-view')?.classList.add('hidden');
+        document.getElementById('employees-view')?.classList.add('hidden');
+        document.getElementById('projects-view')?.classList.add('hidden');
+        document.getElementById('departments-view')?.classList.add('hidden');
+        document.getElementById('users-view')?.classList.add('hidden');
+        document.getElementById('holiday-calendars-view')?.classList.add('hidden');
+        document.getElementById('skillmind-view')?.classList.add('hidden');
+        document.getElementById('wbs-view')?.classList.remove('hidden');
+        setActiveNav('nav-wbs-elements');
+      }
+
+      function showSkillmind(e) {
+        e?.preventDefault?.();
+        // Hide the standard dashboard shell and show only the dedicated SkillMind root
+        document.getElementById('dashboard-layout')?.classList.add('hidden');
+        document.getElementById('sidebar')?.classList.remove('hidden');
+        document.getElementById('sidebar-menu')?.classList.remove('hidden');
+        document
+          .getElementById('sidebar-incidents-menu')
+          ?.classList.add('hidden');
+        document.getElementById('header')?.classList.remove('hidden');
+        document.getElementById('skillmind-root')?.classList.remove('hidden');
+      }
+
+      function toggleIncidents() {
+        const submenu = document.getElementById('incidents-submenu');
+        const chevron = document.getElementById('incidents-chevron');
+        if (!submenu || !chevron) return;
+        submenu.classList.toggle('hidden');
+        if (submenu.classList.contains('hidden')) {
+          chevron.style.transform = 'rotate(0deg)';
+        } else {
+          chevron.style.transform = 'rotate(180deg)';
+        }
+      }
+
+      function toggleUsers() {
+        const submenu = document.getElementById('users-submenu');
+        const chevron = document.getElementById('users-chevron');
+        if (!submenu || !chevron) return;
+        submenu.classList.toggle('hidden');
+        if (submenu.classList.contains('hidden')) {
+          chevron.style.transform = 'rotate(0deg)';
+        } else {
+          chevron.style.transform = 'rotate(180deg)';
+        }
+      }
+
+      function toggleTimeAttendance() {
+        const submenu = document.getElementById('time-attendance-submenu');
+        const chevron = document.getElementById('time-attendance-chevron');
+        if (!submenu || !chevron) return;
+        submenu.classList.toggle('hidden');
+        if (submenu.classList.contains('hidden')) {
+          chevron.style.transform = 'rotate(0deg)';
+        } else {
+          chevron.style.transform = 'rotate(180deg)';
+        }
+      }
+
+      function filterIncidents(e, filter) {
+        e?.preventDefault?.();
+        console.log('Filtering incidents by:', filter);
+      }
+
+      function showUsers(e) {
+        e?.preventDefault?.();
+        document.getElementById('skillmind-root')?.classList.add('hidden');
+        document.getElementById('dashboard-layout')?.classList.remove('hidden');
+        document.getElementById('sidebar')?.classList.remove('hidden');
+        document.getElementById('sidebar-menu')?.classList.remove('hidden');
+        document
+          .getElementById('sidebar-incidents-menu')
+          ?.classList.add('hidden');
+        document.getElementById('header')?.classList.remove('hidden');
+        document.getElementById('dashboard-view')?.classList.add('hidden');
+        document.getElementById('itsm-view')?.classList.add('hidden');
+        document.getElementById('employees-view')?.classList.add('hidden');
+        document.getElementById('projects-view')?.classList.add('hidden');
+        document.getElementById('wbs-view')?.classList.add('hidden');
+        document.getElementById('departments-view')?.classList.add('hidden');
+        document.getElementById('holiday-calendars-view')?.classList.add('hidden');
+        document.getElementById('skillmind-view')?.classList.add('hidden');
+        document.getElementById('users-view')?.classList.remove('hidden');
+        setActiveNav('nav-users');
+      }
+
+      function showHolidayCalendars(e) {
+        e?.preventDefault?.();
+        document.getElementById('skillmind-root')?.classList.add('hidden');
+        document.getElementById('dashboard-layout')?.classList.remove('hidden');
+        document.getElementById('sidebar')?.classList.remove('hidden');
+        document.getElementById('sidebar-menu')?.classList.remove('hidden');
+        document
+          .getElementById('sidebar-incidents-menu')
+          ?.classList.add('hidden');
+        document.getElementById('header')?.classList.remove('hidden');
+        document.getElementById('dashboard-view')?.classList.add('hidden');
+        document.getElementById('itsm-view')?.classList.add('hidden');
+        document.getElementById('employees-view')?.classList.add('hidden');
+        document.getElementById('projects-view')?.classList.add('hidden');
+        document.getElementById('wbs-view')?.classList.add('hidden');
+        document.getElementById('departments-view')?.classList.add('hidden');
+        document.getElementById('users-view')?.classList.add('hidden');
+        document.getElementById('holiday-calendars-view')?.classList.remove('hidden');
+        setActiveNav('nav-holiday-calendars');
+      }
+
+      function showLeavePolicies(e) {
+        e?.preventDefault?.();
+        setActiveNav('nav-leave-policies');
+      }
+
+      function showAttendanceSettings(e) {
+        e?.preventDefault?.();
+        setActiveNav('nav-attendance-settings');
+      }
+
+      function showDepartments(e) {
+        e?.preventDefault?.();
+        document.getElementById('skillmind-root')?.classList.add('hidden');
+        document.getElementById('dashboard-layout')?.classList.remove('hidden');
+        document.getElementById('sidebar')?.classList.remove('hidden');
+        document.getElementById('sidebar-menu')?.classList.remove('hidden');
+        document
+          .getElementById('sidebar-incidents-menu')
+          ?.classList.add('hidden');
+        document.getElementById('header')?.classList.remove('hidden');
+        document.getElementById('dashboard-view')?.classList.add('hidden');
+        document.getElementById('itsm-view')?.classList.add('hidden');
+        document.getElementById('employees-view')?.classList.add('hidden');
+        document.getElementById('projects-view')?.classList.add('hidden');
+        document.getElementById('wbs-view')?.classList.add('hidden');
+        document.getElementById('users-view')?.classList.add('hidden');
+        document.getElementById('departments-view')?.classList.remove('hidden');
+        setActiveNav('nav-departments');
+      }
+
+      function showUserGroups(e) {
+        e?.preventDefault?.();
+        console.log('Showing user groups');
+      }
+
+      function openITSMInNewWindow() {
+        const base = window.location.origin + window.location.pathname;
+        window.open(`${base}#itsm`, '_blank');
+      }
+
+      function openSkillmindInNewWindow() {
+        const base = window.location.origin + window.location.pathname;
+        window.open(`${base}#skillmind`, '_blank');
+      }
+
+      function setActiveNav(activeId) {
+        const ids = ['nav-dashboard', 'nav-employees', 'nav-projects', 'nav-wbs-elements', 'nav-users', 'nav-departments', 'nav-holiday-calendars', 'nav-leave-policies', 'nav-attendance-settings'];
+        ids.forEach((id) => {
+          const el = document.getElementById(id);
+          if (!el) return;
+          el.classList.remove('bg-primary-50', 'text-primary');
+          el.classList.add('text-neutral-600');
+        });
+
+        const activeEl = document.getElementById(activeId);
+        if (activeEl) {
+          activeEl.classList.remove('text-neutral-600');
+          activeEl.classList.add('bg-primary-50', 'text-primary');
+        }
+      }
+
+      window.addEventListener('load', function () {
+        try {
+          const storedTheme = localStorage.getItem('skillrat-theme');
+          if (storedTheme === 'dark' || storedTheme === 'light') {
+            applyTheme(storedTheme);
+          }
+        } catch {}
+
+        if (window.location.hash === '#itsm') {
+          showITSM();
+        } else if (window.location.hash === '#skillmind') {
+          showSkillmind();
+        } else {
+          showDashboard();
+        }
+
+        // Employees filters wiring
+        const employmentFilter = document.getElementById(
+          'employees-filter-employment'
+        );
+        const designationFilter = document.getElementById(
+          'employees-filter-designation'
+        );
+        const searchInput = document.getElementById('employees-search');
+
+        const employeeHandler = () => filterEmployees();
+
+        employmentFilter?.addEventListener('change', employeeHandler);
+        designationFilter?.addEventListener('change', employeeHandler);
+        searchInput?.addEventListener('input', employeeHandler);
+
+        // Projects filters wiring
+        const projectTypeFilter = document.getElementById('projects-filter-type');
+        const projectSearchInput = document.getElementById('projects-search');
+
+        const projectHandler = () => filterProjects();
+
+        projectTypeFilter?.addEventListener('change', projectHandler);
+        projectSearchInput?.addEventListener('input', projectHandler);
+      });
+
+      function filterEmployees() {
+        const employmentFilter = document.getElementById(
+          'employees-filter-employment'
+        );
+        const designationFilter = document.getElementById(
+          'employees-filter-designation'
+        );
+        const searchInput = document.getElementById('employees-search');
+
+        const employmentValue = employmentFilter?.value || 'All';
+        const designationValue = designationFilter?.value || 'All';
+        const searchValue = (searchInput?.value || '').toLowerCase().trim();
+
+        const rows = document.querySelectorAll('.employee-row');
+
+        rows.forEach((row) => {
+          const employmentType = row.getAttribute('data-employment-type') || '';
+          const designation = row.getAttribute('data-designation') || '';
+          const name = row.getAttribute('data-name') || '';
+          const id = row.getAttribute('data-id') || '';
+
+          const matchesEmployment =
+            employmentValue === 'All' || employmentType === employmentValue;
+          const matchesDesignation =
+            designationValue === 'All' || designation === designationValue;
+
+          const haystack = `${name} ${id}`.toLowerCase();
+          const matchesSearch = !searchValue || haystack.includes(searchValue);
+
+          if (matchesEmployment && matchesDesignation && matchesSearch) {
+            row.classList.remove('hidden');
+          } else {
+            row.classList.add('hidden');
+          }
+        });
+      }
+
+      function filterProjects() {
+        const projectTypeFilter = document.getElementById('projects-filter-type');
+        const projectSearchInput = document.getElementById('projects-search');
+
+        const typeValue = projectTypeFilter?.value || 'All';
+        const searchValue = (projectSearchInput?.value || '')
+          .toLowerCase()
+          .trim();
+
+        const rows = document.querySelectorAll('.project-row');
+
+        rows.forEach((row) => {
+          const projectType = row.getAttribute('data-project-type') || '';
+          const code = row.getAttribute('data-code') || '';
+          const name = row.getAttribute('data-name') || '';
+
+          const matchesType = typeValue === 'All' || projectType === typeValue;
+
+          const haystack = `${code} ${name}`.toLowerCase();
+          const matchesSearch = !searchValue || haystack.includes(searchValue);
+
+          if (matchesType && matchesSearch) {
+            row.classList.remove('hidden');
+          } else {
+            row.classList.add('hidden');
+          }
+        });
+      }
+
+      function showNewIncidentForm(e) {
+        e?.preventDefault?.();
+        const dashboard = document.getElementById('itsm-dashboard-content');
+        const form = document.getElementById('itsm-new-incident');
+        if (dashboard) dashboard.classList.add('hidden');
+        if (form) form.classList.remove('hidden');
+      }
+
+      function showIncidentDashboard(e) {
+        e?.preventDefault?.();
+        const dashboard = document.getElementById('itsm-dashboard-content');
+        const form = document.getElementById('itsm-new-incident');
+        if (form) form.classList.add('hidden');
+        if (dashboard) dashboard.classList.remove('hidden');
+      }
+
+      function updateItsmSubcategory() {
+        const category = document.getElementById('itsm-category');
+        const subcategory = document.getElementById('itsm-subcategory');
+        if (!category || !subcategory) return;
+        const value = category.value;
+
+        // Clear existing options
+        while (subcategory.firstChild) {
+          subcategory.removeChild(subcategory.firstChild);
+        }
+
+        let options = [];
+        if (value === 'Cloud') {
+          options = ['AWS', 'GCP', 'AZURE'];
+        } else {
+          options = ['Backend', 'Frontend', 'Integration'];
+        }
+
+        options.forEach((label) => {
+          const opt = document.createElement('option');
+          opt.textContent = label;
+          subcategory.appendChild(opt);
+        });
+      }
+
+      function submitNewIncident(e) {
+        e?.preventDefault?.();
+
+        const titleInput = document.getElementById('itsm-title');
+        const descriptionInput = document.getElementById('itsm-description');
+        const urgencySelect = document.getElementById('itsm-urgency');
+        const impactSelect = document.getElementById('itsm-impact');
+        const categorySelect = document.getElementById('itsm-category');
+        const subcategorySelect = document.getElementById('itsm-subcategory');
+
+        if (!titleInput || !descriptionInput) {
+          showIncidentDashboard();
+          return;
+        }
+
+        const title = titleInput.value.trim() || 'Untitled incident';
+        const description = descriptionInput.value.trim();
+        const urgency = urgencySelect?.value || 'Medium';
+        const impact = impactSelect?.value || 'Medium';
+        const category = categorySelect?.value || 'Cloud';
+        const subcategory = subcategorySelect?.value || '';
+
+        const table = document.querySelector('#itsm-view table tbody');
+        if (table) {
+          const row = document.createElement('tr');
+          row.className = 'hover:bg-neutral-50';
+
+          const idCell = document.createElement('td');
+          idCell.className = 'px-6 py-3 text-xs font-medium text-neutral-500';
+          idCell.textContent = '#NEW';
+
+          const titleCell = document.createElement('td');
+          titleCell.className = 'px-6 py-3';
+          const titleP = document.createElement('p');
+          titleP.className = 'text-sm font-medium text-neutral-900';
+          titleP.textContent = title;
+          const descP = document.createElement('p');
+          descP.className = 'text-xs text-neutral-500';
+          descP.textContent = description || `${impact} impact in ${category}${subcategory ? ' - ' + subcategory : ''}`;
+          titleCell.appendChild(titleP);
+          titleCell.appendChild(descP);
+
+          const priorityCell = document.createElement('td');
+          priorityCell.className = 'px-6 py-3';
+          const priorityBadge = document.createElement('span');
+          priorityBadge.className = 'inline-flex items-center px-2.5 py-1 rounded-full text-xs font-medium';
+          if (urgency === 'High') {
+            priorityBadge.className += ' bg-amber-50 text-amber-700';
+          } else if (urgency === 'Low') {
+            priorityBadge.className += ' bg-neutral-100 text-neutral-700';
+          } else {
+            priorityBadge.className += ' bg-yellow-50 text-yellow-700';
+          }
+          priorityBadge.textContent = urgency;
+          priorityCell.appendChild(priorityBadge);
+
+          const assigneeCell = document.createElement('td');
+          assigneeCell.className = 'px-6 py-3';
+          assigneeCell.textContent = '-';
+
+          const statusCell = document.createElement('td');
+          statusCell.className = 'px-6 py-3';
+          const statusBadge = document.createElement('span');
+          statusBadge.className = 'inline-flex items-center px-2.5 py-1 rounded-full text-xs font-medium bg-neutral-100 text-neutral-700';
+          statusBadge.textContent = 'Open';
+          statusCell.appendChild(statusBadge);
+
+          const updatedCell = document.createElement('td');
+          updatedCell.className = 'px-6 py-3 text-xs text-neutral-500';
+          updatedCell.textContent = 'Just now';
+
+          const actionsCell = document.createElement('td');
+          actionsCell.className = 'px-6 py-3 text-right';
+          const actionsBtn = document.createElement('button');
+          actionsBtn.className = 'inline-flex items-center justify-center w-7 h-7 rounded-lg hover:bg-neutral-100 text-neutral-500';
+          const icon = document.createElement('i');
+          icon.className = 'fa-solid fa-ellipsis';
+          actionsBtn.appendChild(icon);
+          actionsCell.appendChild(actionsBtn);
+
+          row.appendChild(idCell);
+          row.appendChild(titleCell);
+          row.appendChild(priorityCell);
+          row.appendChild(assigneeCell);
+          row.appendChild(statusCell);
+          row.appendChild(updatedCell);
+          row.appendChild(actionsCell);
+
+          table.insertBefore(row, table.firstChild);
+        }
+
+        // Optionally clear form fields
+        titleInput.value = '';
+        descriptionInput.value = '';
+
+        showIncidentDashboard();
+      }
+    </script>
+  </body>
+</html>

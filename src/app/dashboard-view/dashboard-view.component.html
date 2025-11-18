@@ -1,0 +1,260 @@
+<div
+  id="dashboard-view"
+  class="p-8 grid grid-cols-12 gap-8 hidden"
+>
+  <section class="col-span-12 flex items-center justify-between mb-2">
+    <div>
+      <h1 class="text-2xl font-semibold text-neutral-900">Overview</h1>
+      <p class="text-sm text-neutral-500 mt-1">
+        High level snapshot of projects, teams, and incidents.
+      </p>
+    </div>
+    <div class="flex items-center space-x-3">
+      <button
+        class="inline-flex items-center px-4 py-2 text-sm font-medium border border-neutral-200 rounded-lg text-neutral-700 hover:bg-neutral-100"
+      >
+        <i class="fa-regular fa-calendar mr-2"></i>
+        This week
+      </button>
+      <button
+        class="inline-flex items-center px-4 py-2 text-sm font-medium bg-primary text-white rounded-lg shadow-subtle hover:bg-primary-700"
+      >
+        <i class="fa-solid fa-plus mr-2"></i>
+        New project
+      </button>
+    </div>
+  </section>
+
+  <section class="col-span-12 grid grid-cols-4 gap-6">
+    <button
+      type="button"
+      onclick="openSkillmindInNewWindow()"
+      class="text-left bg-white rounded-2xl p-5 shadow-subtle border border-neutral-100 hover:border-primary-200 hover:shadow-md transition-colors h-full"
+    >
+      <div class="flex items-center justify-between mb-3">
+        <p class="text-xs font-medium text-neutral-500 uppercase tracking-wide">
+          SkillMind
+        </p>
+        <span
+          class="inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-medium bg-primary-50 text-primary-700"
+        >
+          <i class="fa-solid fa-robot mr-1"></i>
+          AI assistant
+        </span>
+      </div>
+      <p class="text-3xl font-semibold text-neutral-900">Ask anything</p>
+      <p class="mt-2 text-xs text-neutral-500">
+        Open a dedicated SkillMind window with a chat-style interface.
+      </p>
+    </button>
+
+    <app-kpi-card
+      label="Open tasks"
+      value="48"
+      badgeText="12 due today"
+      badgeIcon="fa-solid fa-check"
+      badgeClasses="bg-emerald-50 text-emerald-600"
+      description="Across projects and internal initiatives"
+    ></app-kpi-card>
+
+    <app-kpi-card
+      label="Avg. resolution time"
+      value="3.6h"
+      badgeText="-18%"
+      badgeIcon="fa-solid fa-arrow-down"
+      badgeClasses="bg-emerald-50 text-emerald-600"
+      description="Compared to 4.4h last week"
+    ></app-kpi-card>
+
+    <button
+      type="button"
+      onclick="openITSMInNewWindow()"
+      class="text-left bg-white rounded-2xl p-5 shadow-subtle border border-neutral-100 hover:border-primary-200 hover:shadow-md transition-colors h-full"
+    >
+      <div class="flex items-center justify-between mb-3">
+        <p class="text-xs font-medium text-neutral-500 uppercase tracking-wide">
+          ITSM
+        </p>
+        <span
+          class="inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-medium bg-primary-50 text-primary-700"
+        >
+          <i class="fa-solid fa-arrow-up-right mr-1"></i>
+          Open dashboard
+        </span>
+      </div>
+      <p class="text-3xl font-semibold text-neutral-900">Incidents</p>
+      <p class="mt-2 text-xs text-neutral-500">
+        View dedicated ITSM dashboard with queues and SLAs.
+      </p>
+    </button>
+  </section>
+
+  <section class="col-span-8 mt-6 space-y-4">
+    <div class="flex items-center justify-between">
+      <h2 class="text-sm font-semibold text-neutral-800">Projects</h2>
+      <button
+        class="text-xs font-medium text-primary hover:text-primary-700"
+      >
+        View all
+      </button>
+    </div>
+    <div class="bg-white rounded-2xl border border-neutral-100 shadow-subtle">
+      <table class="min-w-full divide-y divide-neutral-100 text-sm">
+        <thead class="bg-neutral-50">
+          <tr>
+            <th
+              class="px-6 py-3 text-left text-[11px] font-semibold text-neutral-500 uppercase tracking-wide"
+            >
+              Project
+            </th>
+            <th
+              class="px-6 py-3 text-left text-[11px] font-semibold text-neutral-500 uppercase tracking-wide"
+            >
+              Owner
+            </th>
+            <th
+              class="px-6 py-3 text-left text-[11px] font-semibold text-neutral-500 uppercase tracking-wide"
+            >
+              Status
+            </th>
+            <th
+              class="px-6 py-3 text-left text-[11px] font-semibold text-neutral-500 uppercase tracking-wide"
+            >
+              Progress
+            </th>
+            <th class="px-6 py-3"></th>
+          </tr>
+        </thead>
+        <tbody class="divide-y divide-neutral-100">
+          <tr class="hover:bg-neutral-50">
+            <td class="px-6 py-3">
+              <p class="text-sm font-medium text-neutral-900">
+                Service Portal Redesign
+              </p>
+              <p class="text-xs text-neutral-500">
+                Customer-facing ITSM experience
+              </p>
+            </td>
+            <td class="px-6 py-3">
+              <div class="flex items-center">
+                <span
+                  class="inline-flex items-center justify-center w-6 h-6 rounded-full bg-primary-50 text-[11px] font-medium text-primary-700 mr-2"
+                >
+                  EV
+                </span>
+                <span class="text-sm text-neutral-800">
+                  Elena Voyage
+                </span>
+              </div>
+            </td>
+            <td class="px-6 py-3">
+              <span
+                class="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-medium bg-emerald-50 text-emerald-700"
+              >
+                <span
+                  class="w-1.5 h-1.5 rounded-full bg-emerald-500 mr-2"
+                ></span>
+                On track
+              </span>
+            </td>
+            <td class="px-6 py-3">
+              <div class="flex items-center">
+                <div
+                  class="flex-1 h-1.5 bg-neutral-100 rounded-full overflow-hidden mr-2"
+                >
+                  <div class="h-full w-3/4 bg-primary rounded-full"></div>
+                </div>
+                <span class="text-xs text-neutral-500">75%</span>
+              </div>
+            </td>
+            <td class="px-6 py-3 text-right">
+              <button
+                class="inline-flex items-center justify-center w-7 h-7 rounded-lg hover:bg-neutral-100 text-neutral-500"
+              >
+                <i class="fa-solid fa-ellipsis"></i>
+              </button>
+            </td>
+          </tr>
+
+          <tr class="hover:bg-neutral-50">
+            <td class="px-6 py-3">
+              <p class="text-sm font-medium text-neutral-900">
+                Incident Automation
+              </p>
+              <p class="text-xs text-neutral-500">
+                Auto-routing L1/L2 tickets
+              </p>
+            </td>
+            <td class="px-6 py-3">
+              <div class="flex items-center">
+                <span
+                  class="inline-flex items-center justify-center w-6 h-6 rounded-full bg-amber-50 text-[11px] font-medium text-amber-700 mr-2"
+                >
+                  MR
+                </span>
+                <span class="text-sm text-neutral-800">
+                  Marcus Reid
+                </span>
+              </div>
+            </td>
+            <td class="px-6 py-3">
+              <span
+                class="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-medium bg-amber-50 text-amber-700"
+              >
+                <span
+                  class="w-1.5 h-1.5 rounded-full bg-amber-500 mr-2"
+                ></span>
+                At risk
+              </span>
+            </td>
+            <td class="px-6 py-3">
+              <div class="flex items-center">
+                <div
+                  class="flex-1 h-1.5 bg-neutral-100 rounded-full overflow-hidden mr-2"
+                >
+                  <div class="h-full w-1/2 bg-amber-500 rounded-full"></div>
+                </div>
+                <span class="text-xs text-neutral-500">52%</span>
+              </div>
+            </td>
+            <td class="px-6 py-3 text-right">
+              <button
+                class="inline-flex items-center justify-center w-7 h-7 rounded-lg hover:bg-neutral-100 text-neutral-500"
+              >
+                <i class="fa-solid fa-ellipsis"></i>
+              </button>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="col-span-4 mt-6 space-y-4">
+    <div class="flex items-center justify-between">
+      <h2 class="text-sm font-semibold text-neutral-800">Quick actions</h2>
+    </div>
+    <div class="grid grid-cols-1 gap-3">
+      <button
+        class="flex items-center justify-between w-full px-4 py-3 bg-white border border-neutral-100 rounded-2xl text-sm font-medium hover:bg-neutral-50"
+      >
+        <div class="flex items-center">
+          <span
+            class="inline-flex items-center justify-center w-8 h-8 rounded-xl bg-neutral-50 mr-3"
+          >
+            <i class="fa-solid fa-user-plus text-primary"></i>
+          </span>
+          <div class="text-left">
+            <p>Invite teammate</p>
+            <p class="text-[11px] text-neutral-500">
+              Add new collaborators quickly
+            </p>
+          </div>
+        </div>
+        <i class="fa-solid fa-arrow-right text-xs text-neutral-400"></i>
+      </button>
+    </div>
+
+    <!-- Recent activity section removed to avoid incident details on main dashboard -->
+  </section>
+</div>

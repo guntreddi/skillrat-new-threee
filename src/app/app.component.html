@@ -1,0 +1,24 @@
+<div id="dashboard-layout" class="flex h-[1024px] w-full">
+  <app-sidebar></app-sidebar>
+  <div class="flex-1 flex flex-col">
+    <app-header></app-header>
+    <main class="flex-1 overflow-y-auto">
+      <app-dashboard-view></app-dashboard-view>
+
+      <app-projects-view></app-projects-view>
+      <app-wbs-view></app-wbs-view>
+      <app-employees-view></app-employees-view>
+      <app-users-view></app-users-view>
+      <app-departments-view></app-departments-view>
+      <app-holiday-calendars-view></app-holiday-calendars-view>
+      <app-itsm-view></app-itsm-view>
+    </main>
+  </div>
+</div>
+
+<!-- Dedicated SkillMind layout used when opened via #skillmind (no sidebar/header) -->
+<div id="skillmind-root" class="hidden h-screen w-screen bg-neutral-900">
+  <app-skillmind-view></app-skillmind-view>
+</div>
+
+<router-outlet />
